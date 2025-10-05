@@ -1,0 +1,77 @@
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+/home/alexanderindra/Documents/hris/backend/server.py:449: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Will watch for changes in these directories: ['/home/alexanderindra/Documents/hris/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [1133752] using StatReload
+INFO:     Started server process [1133761]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+python: can't open file '/home/alexanderindra/Documents/hris/backend/app.py': [Errno 2] No such file or directory
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1133761]
+INFO:     Started server process [1165726]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'server.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1165726]
+INFO:     Started server process [1166025]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1166025]
+INFO:     Stopping reloader process [1133752]
+/home/alexanderindra/Documents/hris/backend/server.py:539: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Will watch for changes in these directories: ['/home/alexanderindra/Documents/hris/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [1171641] using StatReload
+INFO:     Started server process [1171706]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+/home/alexanderindra/Documents/hris/backend/server.py:539: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Will watch for changes in these directories: ['/home/alexanderindra/Documents/hris/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [1173299] using StatReload
+INFO:     Started server process [1173301]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1173301]
+INFO:     Stopping reloader process [1173299]

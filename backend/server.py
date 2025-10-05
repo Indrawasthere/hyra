@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Depends
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -10,6 +10,7 @@ from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timezone
 from enum import Enum
+import requests
 
 # Load environment variables
 ROOT_DIR = Path(__file__).parent
@@ -425,6 +426,95 @@ async def get_dashboard_analytics():
         
     except Exception as e:
         logging.error(f"Error fetching dashboard analytics: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# AI Integration Endpoints (Ollama)
+@api_router.get("/ai/chat")
+async def ai_chat(prompt: str = Query(...)):
+    """Chat with Ollama AI model"""
+    try:
+        ollama_url = "http://localhost:11434/api/generate"
+        payload = {
+            "model": "llama3.1:latest",
+            "prompt": prompt,
+            "stream": False
+        }
+
+        response = requests.post(ollama_url, json=payload, timeout=30)
+        response.raise_for_status()
+
+        result = response.json()
+        return {
+            "response": result.get("response", ""),
+            "model": result.get("model", ""),
+            "created_at": result.get("created_at", ""),
+            "done": result.get("done", False)
+        }
+
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Error connecting to Ollama: {e}")
+        raise HTTPException(status_code=503, detail="AI service unavailable")
+    except Exception as e:
+        logging.error(f"Error in AI chat: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/ai/analyze-employee")
+async def analyze_employee(employee_id: str, analysis_type: str = "general"):
+    """AI-powered employee analysis using Ollama"""
+    try:
+        # Get employee data
+        employee = await db.employees.find_one({"id": employee_id})
+        if not employee:
+            raise HTTPException(status_code=404, detail="Employee not found")
+
+        # Create analysis prompt based on type
+        if analysis_type == "performance":
+            prompt = f"Analyze the performance potential of this employee: {employee.get('full_name', '')} in {employee.get('position', '')} role at {employee.get('department', '')}. Provide insights on strengths and areas for improvement."
+        elif analysis_type == "retention":
+            prompt = f"Assess retention risk for employee {employee.get('full_name', '')} who has been with the company since {employee.get('hire_date', '')}. Consider department: {employee.get('department', '')}, position: {employee.get('position', '')}."
+        else:
+            prompt = f"Provide a general analysis of employee {employee.get('full_name', '')} working as {employee.get('position', '')} in {employee.get('department', '')} department."
+
+        # Call Ollama
+        ollama_url = "http://localhost:11434/api/generate"
+        payload = {
+            "model": "llama3.1:latest",
+            "prompt": prompt,
+            "stream": False
+        }
+
+        response = requests.post(ollama_url, json=payload, timeout=30)
+        response.raise_for_status()
+
+        result = response.json()
+
+        # Store analysis result
+        analysis_record = {
+            "id": str(uuid.uuid4()),
+            "employee_id": employee_id,
+            "analysis_type": analysis_type,
+            "prompt": prompt,
+            "response": result.get("response", ""),
+            "model": result.get("model", ""),
+            "created_at": datetime.now(timezone.utc)
+        }
+
+        await db.ai_analysis.insert_one(analysis_record)
+
+        return {
+            "employee_id": employee_id,
+            "analysis_type": analysis_type,
+            "analysis": result.get("response", ""),
+            "created_at": analysis_record["created_at"]
+        }
+
+    except HTTPException:
+        raise
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Error connecting to Ollama: {e}")
+        raise HTTPException(status_code=503, detail="AI service unavailable")
+    except Exception as e:
+        logging.error(f"Error in employee analysis: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 # Include the router in the main app

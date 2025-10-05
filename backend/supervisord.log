@@ -1,0 +1,45 @@
+2025-10-03 13:24:54,401 INFO RPC interface 'supervisor' initialized
+2025-10-03 13:24:54,401 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2025-10-03 13:24:54,402 INFO daemonizing the supervisord process
+2025-10-03 13:24:54,403 INFO supervisord started with pid 1127314
+2025-10-03 13:24:55,410 INFO spawned: 'hris-backend' with pid 1127409
+2025-10-03 13:24:55,461 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:24:56,466 INFO spawned: 'hris-backend' with pid 1127475
+2025-10-03 13:24:56,513 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:24:58,519 INFO spawned: 'hris-backend' with pid 1127502
+2025-10-03 13:24:58,562 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:25:01,569 INFO spawned: 'hris-backend' with pid 1127506
+2025-10-03 13:25:01,619 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:25:02,621 INFO gave up: hris-backend entered FATAL state, too many start retries too quickly
+2025-10-03 13:26:16,938 INFO spawned: 'hris-backend' with pid 1130331
+2025-10-03 13:26:16,957 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:26:17,961 INFO spawned: 'hris-backend' with pid 1130339
+2025-10-03 13:26:18,007 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:26:20,016 INFO spawned: 'hris-backend' with pid 1130458
+2025-10-03 13:26:20,065 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:26:23,073 INFO spawned: 'hris-backend' with pid 1130462
+2025-10-03 13:26:23,115 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:26:24,116 INFO gave up: hris-backend entered FATAL state, too many start retries too quickly
+2025-10-03 13:28:15,303 INFO daemonizing the supervisord process
+2025-10-03 13:28:15,304 INFO supervisord started with pid 1133600
+2025-10-03 13:28:16,311 INFO spawned: 'hris-backend' with pid 1133752
+2025-10-03 13:28:18,107 INFO success: hris-backend entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-10-03 13:28:50,865 INFO spawned: 'hris-backend' with pid 1135067
+2025-10-03 13:28:50,883 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:28:51,888 INFO spawned: 'hris-backend' with pid 1135094
+2025-10-03 13:28:51,937 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:28:53,943 INFO spawned: 'hris-backend' with pid 1135189
+2025-10-03 13:28:53,961 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:28:56,966 INFO spawned: 'hris-backend' with pid 1135265
+2025-10-03 13:28:56,989 WARN exited: hris-backend (exit status 2; not expected)
+2025-10-03 13:28:57,990 INFO gave up: hris-backend entered FATAL state, too many start retries too quickly
+2025-10-03 13:51:26,564 INFO exited: hris-backend (exit status 0; expected)
+2025-10-03 13:51:27,569 INFO spawned: 'hris-backend' with pid 1171641
+2025-10-03 13:51:29,189 INFO success: hris-backend entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-10-03 13:51:59,902 WARN exited: hris-backend (terminated by SIGKILL; not expected)
+2025-10-03 13:52:00,908 INFO spawned: 'hris-backend' with pid 1173299
+2025-10-03 13:52:02,433 INFO success: hris-backend entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-10-03 13:52:33,466 WARN received SIGTERM indicating exit request
+2025-10-03 13:52:33,466 INFO waiting for hris-backend to die
+2025-10-03 13:52:33,602 WARN received SIGTERM indicating exit request
+2025-10-03 13:52:33,990 INFO stopped: hris-backend (exit status 0)

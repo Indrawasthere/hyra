@@ -25,6 +25,9 @@ import {
   TrendingUp
 } from "lucide-react";
 
+// Import custom components
+import AddEmployeeModal from "./components/AddEmployeeModal";
+
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
@@ -154,7 +157,7 @@ const Dashboard = () => {
         <Card>
           <CardHeader>
             <CardTitle className="text-slate-900">AI Features Available</CardTitle>
-            <CardDescription>Intelligent HR capabilities powered by Ollama</CardDescription>
+            <CardDescription>Intelligent HR capabilities powered by Rayfala AI</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -284,8 +287,17 @@ const EmployeeManagement = () => {
     );
   }
 
+  const handleAddEmployee = (newEmployee) => {
+    setEmployees((prevEmployees) => [newEmployee, ...prevEmployees]);
+  };
+
   return (
     <div className="space-y-6">
+      <AddEmployeeModal 
+        isOpen={showAddForm} 
+        onClose={() => setShowAddForm(false)} 
+        onAdd={handleAddEmployee} 
+      />
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold text-slate-900">Employee Management</h2>
