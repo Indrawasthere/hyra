@@ -2,17 +2,18 @@
 Authentication Routes for HRIS API
 Handles login, register, token refresh, and user management
 """
-from datetime import datetime, timezone
-import logging
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from datetime import datetime, timezone
 from motor.motor_asyncio import AsyncIOMotorDatabase
+import logging
 
 from auth import (
     UserCreate,
     UserLogin,
     UserResponse,
     Token,
+    TokenData,
     UserInDB,
     authenticate_user,
     register_user,
@@ -23,12 +24,17 @@ from auth import (
     UserRole,
     TokenType
 )
-from database import get_db  # Import dari database module
 
-# Create router
-auth_router = APIRouter(prefix="/api/auth")
+# Create router without prefix - akan ditambahkan di server.py
+auth_router = APIRouter(tags=["Authentication"])
 
 logger = logging.getLogger(__name__)
+
+
+# Dependency to get database (will be injected from main app)
+async def get_db():
+    """This will be overridden in main server.py"""
+    pass
 
 
 @auth_router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
@@ -170,7 +176,7 @@ async def refresh_token(
 
 @auth_router.get("/me", response_model=UserResponse)
 async def get_current_user_info(
-    current_user: UserInDB = Depends(get_current_active_user),
+    current_user: TokenData = Depends(get_current_active_user),
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """
@@ -180,7 +186,7 @@ async def get_current_user_info(
     """
     try:
         # Get full user details from database
-        user_doc = await db.users.find_one({"id": current_user.id})
+        user_doc = await db.users.find_one({"id": current_user.user_id})
         
         if not user_doc:
             raise HTTPException(
@@ -213,7 +219,7 @@ async def get_current_user_info(
 
 @auth_router.post("/logout")
 async def logout(
-    current_user: UserInDB = Depends(get_current_active_user)
+    current_user: TokenData = Depends(get_current_active_user)
 ):
     """
     Logout current user
@@ -233,7 +239,7 @@ async def logout(
 async def list_users(
     skip: int = 0,
     limit: int = 100,
-    current_user: UserInDB = Depends(require_role([UserRole.ADMIN, UserRole.HR])),
+    current_user: TokenData = Depends(require_role([UserRole.ADMIN, UserRole.HR])),
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """
@@ -270,7 +276,7 @@ async def list_users(
 @auth_router.put("/users/{user_id}/deactivate")
 async def deactivate_user(
     user_id: str,
-    current_user: UserInDB = Depends(require_role([UserRole.ADMIN])),
+    current_user: TokenData = Depends(require_role([UserRole.ADMIN])),
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """
@@ -280,7 +286,7 @@ async def deactivate_user(
     """
     try:
         # Prevent self-deactivation
-        if user_id == current_user.id:
+        if user_id == current_user.user_id:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Cannot deactivate your own account"
@@ -317,7 +323,7 @@ async def deactivate_user(
 @auth_router.put("/users/{user_id}/activate")
 async def activate_user(
     user_id: str,
-    current_user: UserInDB = Depends(require_role([UserRole.ADMIN])),
+    current_user: TokenData = Depends(require_role([UserRole.ADMIN])),
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """

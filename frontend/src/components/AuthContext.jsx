@@ -52,8 +52,11 @@ export const AuthProvider = ({ children }) => {
 
           try {
             const refreshToken = localStorage.getItem("refresh_token");
-            if (!refreshToken) {
-              throw new Error("No refresh token");
+            
+            // Only try refresh if we have a refresh token and it's not a login request
+            if (!refreshToken || originalRequest.url?.includes('/auth/login')) {
+              // Don't try to refresh on login endpoint
+              return Promise.reject(error);
             }
 
             // Try to refresh token
