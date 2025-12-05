@@ -1,4 +1,7 @@
+import { AuthProvider, useAuth } from "./components/AuthContext";
+import LoginPage from "./components/LoginPage";
 import React, { useState, useEffect } from "react";
+import { Toaster } from "./components/Toaster";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import axios from "axios";
 import "@/App.css";
@@ -30,6 +33,23 @@ import AddEmployeeModal from "./components/AddEmployeeModal";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+const AppContent = () => {
+  const { user, loading, logout } = useAuth();
+  const [currentView, setCurrentView] = useState("dashboard");
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-900"></div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
+};
 
 // Main Dashboard Component
 const Dashboard = () => {
@@ -67,7 +87,7 @@ const Dashboard = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">HRIS Dashboard</h1>
-          <p className="text-slate-600 mt-1">Rayfala AI - Intelligent Human Resources Management</p>
+          <p className="text-slate-600 mt-1">Dacode AI - Intelligent Human Resources Management</p>
         </div>
         <div className="flex items-center space-x-3">
           <Badge variant="outline" className="px-3 py-1">
@@ -157,7 +177,7 @@ const Dashboard = () => {
         <Card>
           <CardHeader>
             <CardTitle className="text-slate-900">AI Features Available</CardTitle>
-            <CardDescription>Intelligent HR capabilities powered by Rayfala AI</CardDescription>
+            <CardDescription>Intelligent HR capabilities powered by Dacode AI</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -405,15 +425,16 @@ const EmployeeManagement = () => {
 // Main App Component
 function App() {
   const [currentView, setCurrentView] = useState("dashboard");
+  const { user, logout, loading } = useAuth();
 
-  const handleAPITest = async () => {
-    try {
-      const response = await axios.get(`${API}/health`);
-      console.log("API Health Check:", response.data);
-    } catch (error) {
-      console.error("API Connection Error:", error);
-    }
-  };
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
+
 
   useEffect(() => {
     handleAPITest();
@@ -430,10 +451,22 @@ function App() {
                 <Brain className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-slate-900">Rayfala AI</h1>
+                <h1 className="text-xl font-bold text-slate-900">Dacode AI</h1>
                 <p className="text-xs text-slate-500">HRIS Intelligence Platform</p>
               </div>
             </div>
+          </div>
+          <div className="flex items-center space-x-4">
+            <Badge variant="outline" className="px-2 py-1 text-xs">
+              {user.role.toUpperCase()}
+            </Badge>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={logout}
+            >
+              Logout
+            </Button>
           </div>
           
           <nav className="hidden md:flex space-x-8">
@@ -526,6 +559,7 @@ function App() {
           </div>
         </div>
       </main>
+      <Toaster />
     </div>
   );
 }
